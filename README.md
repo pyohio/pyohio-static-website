@@ -2,7 +2,7 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/85a2eace-1a24-47a3-b6c6-739c9ca43cba/deploy-status)](https://app.netlify.com/sites/pyohio/deploys)
 
-Multi-year static website for the PyOhio conference, hosted on Netlify. The 2026 site uses [Rockgarden](https://rockgarden.build/) (Python SSG) with a custom DaisyUI theme. Previous years are archived via a git submodule.
+Multi-year static website for the PyOhio conference, hosted on Netlify. The 2027 and 2026 sites use [Rockgarden](https://rockgarden.build/) (Python SSG) with a custom DaisyUI theme. Previous years are archived via a git submodule.
 
 ## Prerequisites
 
@@ -14,13 +14,13 @@ Multi-year static website for the PyOhio conference, hosted on Netlify. The 2026
 ## Development
 
 ```bash
-# Start 2026 dev server
+# Start 2027 dev server (`just dev-2026` for 2026)
 just dev
 
-# Build the 2026 site
+# Build the 2027 and 2026 sites
 just build
 
-# Full production build (all years + 2026 preview)
+# Full production build (all years + 2026 + 2027)
 just build-prod
 
 # Clean build output
@@ -32,20 +32,21 @@ just theme-css
 
 ## Theme Development
 
-The 2026 site uses a custom theme at `2026/_themes/pyohio/` built with Tailwind CSS v4 + DaisyUI v5.
+Each year has its own copy of the custom theme (e.g. `2027/_themes/pyohio/`), built with Tailwind CSS v4 + DaisyUI v5.
 
 To modify the theme:
 
-1. Edit CSS in `2026/_themes/pyohio/static-src/input.css`
-2. Edit templates in `2026/_themes/pyohio/` (Jinja2)
-3. Rebuild CSS: `just theme-css`
+1. Edit CSS in `2027/_themes/pyohio/static-src/input.css`
+2. Edit templates in `2027/_themes/pyohio/` (Jinja2)
+3. Rebuild CSS: `just theme-css` (`just theme-css-2026` for 2026)
 4. Rebuild site: `just build` or `just dev`
 
 Theme CSS must be rebuilt after changing templates (Tailwind scans them for classes).
 
 ## Project Structure
 
-- `/2026/` — Current year's site (Rockgarden)
+- `/2027/` — Current year's site (Rockgarden)
+- `/2026/` — Previous year's site (Rockgarden), built until it is archived
   - `content/` — Markdown content pages (YAML frontmatter)
   - `_themes/pyohio/` — Custom theme (templates, CSS, static assets)
   - `rockgarden.toml` — Site configuration

@@ -3,29 +3,40 @@
 _default:
     @just --list
 
-# Start 2026 dev server with live reload (extra args passed to rockgarden, e.g. `just dev -p 8001`)
+# Start 2027 dev server with live reload (extra args passed to rockgarden, e.g. `just dev -p 8001`)
 dev *ARGS:
+    cd 2027 && rockgarden dev {{ARGS}}
+
+# Start 2026 dev server with live reload
+dev-2026 *ARGS:
     cd 2026 && rockgarden dev {{ARGS}}
 
-# Build the 2026 site
+# Build the 2027 and 2026 sites
 build:
+    cd 2027 && rockgarden build --clean
     cd 2026 && rockgarden build --clean
 
-# Full production build (all years + 2026)
+# Full production build (all years + 2026 + 2027)
 build-prod: clean build
     mkdir -p ./public
     cp -r ./archive/20* ./public
     cp -r ./2026/_site ./public/2026
+    cp -r ./2027/_site ./public/2027
     cp -rv ./netlify-static/* ./public/
 
-# Rebuild theme CSS
+# Rebuild 2027 theme CSS
 theme-css:
+    cd 2027/_themes/pyohio && npm run build:css
+
+# Rebuild 2026 theme CSS
+theme-css-2026:
     cd 2026/_themes/pyohio && npm run build:css
 
 # Clean build output
 clean:
     rm -rf public
     rm -rf 2026/_site
+    rm -rf 2027/_site
 
 # Fetch talks/speakers from PreTalx into 2026 content
 pretalx-fetch *ARGS:

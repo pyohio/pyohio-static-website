@@ -1,0 +1,12 @@
+[site]
+title = "PyOhio 2027"
+description = "PyOhio 2027 — The Python Community Conference Based in Ohio"
+og_image = "https://www.pyohio.org/2027/img/og-image.png"
+source = "content"
+base_url = "https://www.pyohio.org"
+base_path = "/2027"
+
+[theme]
+name = "pyohio"
+search = true
+show_build_info = false
