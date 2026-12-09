@@ -7,27 +7,27 @@ https://pyohio.org/_ https://www.pyohio.org/:splat 301!
 
 https://pyohio.netlify.com/* https://www.pyohio.org/:splat 301!
 
-/ /2026 302
-/sponsors/prospectus/ /2026/sponsors/prospectus 302
+/ /2027 302
+/sponsors/prospectus/ /2027/sponsors/prospectus 302
 
 # Short URLs change year to year:
 
-/about /2026/about 302
-/coc /2026/about/code-of-conduct 302
-/code-of-conduct /2026/about/code-of-conduct 302
-/conduct /2026/about/code-of-conduct 302
-/attend /2026/attend/registration 302
-/directions /2026/attend/directions-and-parking 302
-/events /2026 302
-/health-and-safety /2026/about/health-and-safety 302
-/hotel /2026/attend/hotels 302
+/about /2027/about 302
+/coc /2027/about/code-of-conduct 302
+/code-of-conduct /2027/about/code-of-conduct 302
+/conduct /2027/about/code-of-conduct 302
+/attend /2027/attend/registration 302
+/directions /2027/attend/directions-and-parking 302
+/events /2027 302
+/health-and-safety /2027/about/health-and-safety 302
+/hotel /2027/attend/hotels 302
 /lightning-talks /2026/program/lightning-talks 302
-/prospectus /2026/sponsors/prospectus 302
-/register /2026/attend/registration 302
+/prospectus /2027/sponsors/prospectus 302
+/register /2027/attend/registration 302
 /schedule /2026/program/schedule/#sunday 302
-/sprints /2026 302
+/sprints /2027 302
 /support /2026/support 302
-/volunteer /2026/attend/volunteer 302
+/volunteer /2027/attend/volunteer 302
 
 # Defunct but still linked
 
@@ -38,8 +38,8 @@ https://pyohio.netlify.com/* https://www.pyohio.org/:splat 301!
 
 /shirts https://www.pyohio.org/2026/attend/shirts/ 302
 /donate https://psfmember.org/civicrm/contribute/transact/?reset=1&id=45 302
-/cfp https://pretalx.com/pyohio-2026/cfp 302
-/call-for-proposals https://pretalx.com/pyohio-2026/cfp 302
+/cfp /2027 302
+/call-for-proposals /2027 302
 /video https://www.youtube.com/c/PyOhio 302
 /info-list https://newsletter.pyohio.org/ 302
 /mailing-list https://newsletter.pyohio.org/ 302
@@ -49,10 +49,10 @@ https://pyohio.netlify.com/* https://www.pyohio.org/:splat 301!
 
 # OhPyOh
 
-/ohpyo /2026/about/ohpyo 302
-/opyoh /2026/about/ohpyo 302
-/opyo /2026/about/ohpyo 302
-/ohpy /2026/about/ohpyo 302
+/ohpyo /2027/about/ohpyo 302
+/opyoh /2027/about/ohpyo 302
+/opyo /2027/about/ohpyo 302
+/ohpy /2027/about/ohpyo 302
 
 # 2025 Shorter Slugs
 
@@ -102,6 +102,12 @@ https://pyohio.netlify.com/* https://www.pyohio.org/:splat 301!
 /2026/health-and-safety /2026/about/health-and-safety 301
 /2026/code-of-conduct /2026/about/code-of-conduct 301
 /2026/PyOhio-2026-Sponsorship-Prospectus.pdf /2026/files/PyOhio-2026-Sponsorship-Prospectus.pdf 301
+
+# 2027 Moved URLs (from save-the-date page)
+
+/2027/pyohio-2027.ics /2027/files/pyohio-2027.ics 301
+/2027/PyOhio-2026-Sponsorship-Prospectus.pdf /2027/files/PyOhio-2026-Sponsorship-Prospectus.pdf 301
+/2027/pyohio-2027-save-the-date-og.png /2027/img/og-image.png 301
 
 # Custom 404s
 

@@ -214,9 +214,16 @@
                 })
                 .catch(function(err) { console.error('Failed to load search index:', err); });
 
+            function escapeHtml(s) {
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+
+            // Returns HTML: escapes text and query, then wraps matches in <mark>.
             function highlightMatches(text, query) {
-                if (!text || !query) return text;
-                var escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                if (!text) return '';
+                text = escapeHtml(text);
+                if (!query) return text;
+                var escapedQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                 var regex = new RegExp('(\\b' + escapedQuery + '\\w*)', 'gi');
                 return text.replace(regex, '<mark>$1</mark>');
             }

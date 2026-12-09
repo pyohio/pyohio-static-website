@@ -1,0 +1,632 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+@source "../../../content";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+  themes: all;
+}
+
+/* 2027 brand colors. Red and light purple are decoration only (fail as text). */
+@theme {
+  --color-pyohio-red: #EA3F3E;
+  --color-pyohio-light-purple: #A47FC5;
+  --color-pyohio-dark-purple: #5B3E8C;
+  --color-pyohio-deep: #3E2A61;
+}
+
+/* DaisyUI custom theme: pyohio-light (WCAG AA) */
+[data-theme="pyohio-light"] {
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F7F4FB;
+  --color-base-300: #EFE7F7;
+  --color-base-content: #2A2238;
+  --color-primary: #5B3E8C;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #C8201F;
+  --color-secondary-content: #FFFFFF;
+  --color-accent: #A47FC5;
+  --color-accent-content: #2A2238;
+  --color-neutral: #5C5470;
+  --color-neutral-content: #FFFFFF;
+  --color-info: oklch(55% 0.12 252);
+  --color-success: oklch(61% 0.158 138);
+  --color-warning: oklch(75% 0.15 75);
+  --color-error: oklch(60% 0.2 25);
+  --radius-btn: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --color-pyohio-deep: #3E2A61;
+}
+
+/* DaisyUI custom theme: pyohio-high-contrast (WCAG AAA — 7:1 ratios) */
+[data-theme="pyohio-high-contrast"] {
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F7F4FB;
+  --color-base-300: #EFE7F7;
+  --color-base-content: #1E1828;
+  --color-primary: #4A3078;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #A51211;
+  --color-secondary-content: #FFFFFF;
+  --color-accent: #A47FC5;
+  --color-accent-content: #1E1828;
+  --color-neutral: #4A4360;
+  --color-neutral-content: #FFFFFF;
+  --color-info: oklch(45% 0.12 252);
+  --color-success: oklch(45% 0.158 138);
+  --color-warning: oklch(60% 0.15 75);
+  --color-error: oklch(50% 0.2 25);
+  --radius-btn: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --color-pyohio-deep: #2E1F4A;
+}
+
+
+/* Typography */
+body {
+  font-family: 'Nunito', 'Open Sans', sans-serif;
+}
+
+h1, h2 {
+  font-weight: 800;
+}
+
+h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+/* Skip link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 50;
+    padding: 1rem 1.25rem;
+    min-height: 1.5rem;
+    min-width: 1.5rem;
+    background-color: var(--color-base-100);
+    color: var(--color-primary);
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* Ensure mobile drawer menu items meet minimum 24px touch target (WCAG 2.5.8) */
+#site-navbar .menu li > a,
+#site-navbar .menu summary {
+    min-height: 1.5rem;
+}
+
+/* Focus styles */
+*:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+[data-theme="pyohio-high-contrast"] *:focus-visible {
+    outline-width: 3px;
+    outline-offset: 3px;
+}
+
+/* Shared menu item style — used by nav dropdown links AND theme-switcher popover option labels.
+   Full-width clickable row with hover/focus and selected treatment. */
+.menu-link,
+.theme-switcher-quick .theme-switcher-options label {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-field);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-link:hover,
+.menu-link:focus-visible,
+.theme-switcher-quick .theme-switcher-options label:hover,
+.theme-switcher-quick .theme-switcher-options label:has(input[type="radio"]:checked),
+.theme-switcher-quick .theme-switcher-options label:has(input[type="radio"]:focus-visible) {
+    background-color: var(--color-base-100);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Shared dropdown panel — used by nav dropdowns and theme-switcher popover */
+.menu-panel {
+    background-color: var(--color-pyohio-deep);
+    border: 1px solid white;
+    border-radius: 0 0 var(--radius-box) var(--radius-box);
+    padding: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Shared trigger button hover (darker overlay) for menu/popover triggers */
+.menu-trigger {
+    transition: background-color 0.15s ease;
+}
+
+.menu-trigger:hover,
+.menu-trigger:focus-visible,
+[open] > .menu-trigger {
+    background-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+
+/* Theme switcher — quick (navbar popover) */
+.theme-switcher-quick {
+    position: relative;
+    display: inline-block;
+}
+
+.theme-switcher-quick-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-field, 0.5rem);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    list-style: none;
+}
+
+.theme-switcher-quick-trigger::-webkit-details-marker,
+.theme-switcher-quick-trigger::marker {
+    display: none;
+    content: '';
+}
+
+.theme-switcher-quick-trigger svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.theme-switcher-quick-popover {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 50;
+    min-width: 12rem;
+}
+
+.theme-switcher-quick-popover fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.theme-switcher-detailed {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.theme-switcher-detailed .theme-switcher-options {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-base-100);
+}
+
+/* Footer detailed switcher: horizontal compact pills */
+.theme-switcher-detailed .theme-switcher-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    line-height: 1;
+    min-height: 1.5rem;
+    color: inherit;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-switcher-detailed .theme-switcher-options label:hover,
+.theme-switcher-detailed .theme-switcher-options label:has(input[type="radio"]:checked),
+.theme-switcher-detailed .theme-switcher-options label:has(input[type="radio"]:focus-visible) {
+    background-color: var(--color-base-100);
+    color: var(--color-primary);
+}
+
+/* Navbar popover options: stack vertically, full-width rows */
+.theme-switcher-quick .theme-switcher-options {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.125rem;
+    padding: 0;
+    border: 0;
+}
+
+/* Stretch the radio over its entire label so user clicks land directly on
+   the input. Relying on label→input click forwarding for an sr-only radio
+   inside the <details> popover crashes Chrome's renderer ("Aw, Snap!") and
+   silently no-ops in Firefox/Safari. */
+.theme-switcher-quick .theme-switcher-options label {
+    position: relative;
+}
+
+.theme-switcher-quick .theme-switcher-options input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    clip: auto;
+    clip-path: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Nav tree */
+.nav-tree a:hover {
+    text-decoration: underline;
+}
+
+/* 3D Feature Card */
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    transition: transform 0.2s ease;
+    padding: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    color: inherit;
+    text-decoration: none;
+}
+
+.feature-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.feature-card::before,
+.feature-card::after {
+    position: absolute;
+    content: '';
+}
+
+.feature-card::before {
+    z-index: 1;
+    inset: 0;
+    box-shadow: 0 0 0 6px var(--color-base-100);
+    border: 3px solid var(--color-primary);
+    border-radius: 1rem;
+    background-color: var(--color-base-100);
+}
+
+.feature-card::after {
+    z-index: 0;
+    inset: 1rem -0.85rem -0.85rem 1rem;
+    border-radius: 1rem;
+    background-color: var(--color-accent);
+    box-shadow: 0.6rem 0.6rem 0 var(--color-pyohio-red);
+}
+
+.feature-card-icon {
+    display: flex;
+    align-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-secondary);
+}
+
+.feature-card-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+}
+
+.feature-card p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+/* Hero section */
+.hero-pyohio {
+    background-color: var(--color-pyohio-primary-500);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+/* Callout base styles */
+.callout {
+    border-left: 4px solid;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    margin: 1rem 0;
+    background-color: var(--color-base-200);
+}
+
+.callout-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.callout-icon {
+    display: flex;
+    align-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+.callout-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.callout-content {
+    margin-left: 0;
+}
+
+.callout-content > *:first-child {
+    margin-top: 0;
+}
+
+.callout-content > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Collapsible callouts */
+details.callout summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+details.callout summary::-webkit-details-marker {
+    display: none;
+}
+
+details.callout summary.callout-title::before {
+    content: '▶';
+    display: inline-block;
+    margin-right: 0.5rem;
+    transition: transform 0.2s;
+}
+
+details.callout[open] summary.callout-title::before {
+    transform: rotate(90deg);
+}
+
+details.callout .callout-content {
+    margin-top: 0.5rem;
+}
+
+/* Callout type colors */
+.callout-note,
+.callout-abstract,
+.callout-summary,
+.callout-tldr {
+    border-color: var(--color-info);
+}
+
+.callout-info {
+    border-color: var(--color-primary-content);
+}
+
+.callout-tip,
+.callout-hint,
+.callout-important,
+.callout-success,
+.callout-check,
+.callout-done {
+    border-color: var(--color-success);
+}
+
+.callout-question,
+.callout-help,
+.callout-faq,
+.callout-example {
+    border-color: var(--color-secondary-content);
+}
+
+.callout-warning,
+.callout-caution,
+.callout-attention {
+    border-color: var(--color-warning);
+}
+
+.callout-failure,
+.callout-fail,
+.callout-missing,
+.callout-danger,
+.callout-error,
+.callout-bug {
+    border-color: var(--color-error);
+}
+
+.callout-quote,
+.callout-cite {
+    border-color: color-mix(in oklch, var(--color-base-content) 30%, transparent);
+}
+
+/* Callout icon colors */
+.callout-note .callout-icon,
+.callout-abstract .callout-icon,
+.callout-summary .callout-icon,
+.callout-tldr .callout-icon {
+    color: var(--color-info);
+}
+
+.callout-info .callout-icon {
+    color: var(--color-primary-content);
+}
+
+.callout-tip .callout-icon,
+.callout-hint .callout-icon,
+.callout-important .callout-icon,
+.callout-success .callout-icon,
+.callout-check .callout-icon,
+.callout-done .callout-icon {
+    color: var(--color-success);
+}
+
+.callout-question .callout-icon,
+.callout-help .callout-icon,
+.callout-faq .callout-icon,
+.callout-example .callout-icon {
+    color: var(--color-secondary-content);
+}
+
+.callout-warning .callout-icon,
+.callout-caution .callout-icon,
+.callout-attention .callout-icon {
+    color: var(--color-warning);
+}
+
+.callout-failure .callout-icon,
+.callout-fail .callout-icon,
+.callout-missing .callout-icon,
+.callout-danger .callout-icon,
+.callout-error .callout-icon,
+.callout-bug .callout-icon {
+    color: var(--color-error);
+}
+
+.callout-quote .callout-icon,
+.callout-cite .callout-icon {
+    color: color-mix(in oklch, var(--color-base-content) 30%, transparent);
+}
+
+/* Inline code */
+.prose :where(code):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
+    border-radius: 0;
+}
+
+/* Internal links */
+.internal-link {
+    text-decoration: underline;
+}
+
+.internal-link.broken {
+    color: color-mix(in oklch, var(--color-error) 60%, transparent);
+    opacity: 0.6;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.internal-link.broken:hover {
+    opacity: 0.8;
+}
+
+/* Individual sponsor pills */
+.sponsor-pill-grid {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg,
+        color-mix(in oklch, var(--color-primary) 10%, var(--color-base-100)),
+        color-mix(in oklch, var(--color-secondary) 12%, var(--color-base-100)));
+    text-align: center;
+}
+
+.sponsor-pill {
+    display: inline-block;
+    margin: 0.375rem;
+    padding: 0.75rem 1.5rem;
+    min-width: 120px;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--color-primary-content);
+    background: linear-gradient(135deg,
+        var(--color-primary) 0%,
+        color-mix(in oklch, var(--color-primary) 70%, var(--color-secondary)) 100%);
+    border: 1px solid color-mix(in oklch, var(--color-primary) 80%, black);
+    border-radius: 9999px;
+    cursor: default;
+    box-shadow: 0 1px 3px color-mix(in oklch, var(--color-primary) 30%, transparent);
+}
+
+.sponsor-cta {
+    margin: 1.5rem auto 0;
+    max-width: 32rem;
+    text-align: center;
+}
+
+/* Corporate sponsors */
+.sponsor-tier-heading {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.sponsor-card-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10rem;
+    margin-bottom: 0.25rem;
+}
+
+.sponsor-card-logo img {
+    max-width: 90%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.sponsor-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Search */
+.search-modal {
+    backdrop-filter: blur(4px);
+}
+
+.search-input {
+    color: var(--color-base-content);
+    background-color: var(--color-base-100);
+}
+
+.search-input::placeholder {
+    color: color-mix(in oklch, var(--color-base-content) 50%, transparent);
+}
+
+.search-results mark {
+    background-color: color-mix(in oklch, var(--color-primary) 20%, transparent);
+    color: var(--color-primary);
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-weight: 500;
+}
